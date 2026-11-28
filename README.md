@@ -1,46 +1,120 @@
-# Raznet Solutions — Official Website
+# Raznet Solutions — Corporate Website
 
-Local-first AI coding agents and software that ships.
+Source for the corporate website of **Raznet Solutions (Pty) Ltd**. Built with Next.js 16 App Router, Tailwind CSS v4, and PostgreSQL-backed enquiry and business-assessment storage. Published from `https://github.com/Razworld00/rz-solutions-web` to `https://rz-solutions-web.vercel.app/` — see **Deployment** below.
 
-## 🚀 Overview
-This is the professional digital presence for Raznet Solutions, showcasing our core products, engineering philosophy, and selected work. The site is designed with a high-end, terminal-inspired aesthetic reflecting our commitment to local-first AI development.
+## Pages
 
-## ✨ Latest Features
-- **Raz AI Chatbot**: A fully integrated, streaming AI assistant ("Raz") powered by Ollama cloud models.
-  - **Streaming Responses**: Real-time text generation for natural interaction.
-  - **Thinking Animation**: Visual feedback when the bot is processing complex queries.
-  - **Multi-Model Support**: Toggle between `minimax-m3:cloud`, `gemma4:cloud`, and `nemotron-3-super:cloud` via a hidden settings menu.
-  - **Deep Knowledge**: Pre-loaded with context on RazCode, RazCode Build, and Raznet's company history.
-- **Interactive Portfolio**: Showcasing enterprise web projects and AI tooling.
-- **Direct Communication**: Integrated WhatsApp floating action button for immediate client contact and lead generation.
-- **Responsive Design**: Optimized for desktop, tablet, and mobile viewports.
+| Page | Covers |
+| --- | --- |
+| `/` | Home — hero with the AI/tech theme background, animated stats (6 service divisions, 17 Intelligence Hub modules, 1 flagship product: RazCode), an "Built on AI & modern technologies" section with AI-tech icons (neural network, AI assistant, data analytics, automation, cloud, code, AI agent), service-division previews, assessment call-to-action. |
+| `/about` | Corporate profile: company overview, at-a-glance facts, the director's portrait (`public/images/bathandwa.jpeg` — Bathandwa Samfumfana), vision & mission, customer commitment, how we deliver, what we do, technology focus (RazCode), why work with us. |
+| `/services` | The six service divisions: details, engagement models, indicative ZAR price anchors, how we engage, commercial notes. |
+| `/razcode` | RazCode — AI-assisted software engineering product: what it is, core capabilities, availability & pricing, roadmap direction. |
+| `/hub` | Raznet Intelligence Hub showcase — a separate internal operations platform: 17-module directory with search and group filters, how the Hub works, how to access. |
+| `/industries` | Industry solutions: professional services, industrial & infrastructure, enterprises, institutions, SMBs, technology start-ups. |
+| `/assessments` | Interactive business assessments: Business Automation Readiness scorecard + AI Readiness self-assessment (client-side scoring; results stored via PostgreSQL). |
+| `/features` | Customer-facing features: customer portal, document centre, support, renewals, BI/reporting, automation, governance & delivery, enquiry + assessment storage. |
+| `/contact` | Lead capture: enquiry form (name, organisation, email, phone, service interest, message) — stored in PostgreSQL via `/api/enquiry`. |
 
-## 🛠 Tech Stack
-- **Framework**: Next.js 15 (App Router)
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS v4
-- **Animations**: Framer Motion
-- **Icons**: Lucide React
-- **AI Backend**: Ollama (Local-first / Cloud-bridged)
+## Theme visuals
 
-## 💻 Development
+- Abstract AI/tech background artwork in `public/images/`: `hero-tech-bg.svg` (home), `about-ai-vision.svg` (about), `razcode-concept.svg` (RazCode), `services-collage.svg` (services). Regenerate with `node scripts/generate-images.mjs`.
+- Director portrait: `public/images/bathandwa.jpeg` (800×800) — placed on the About page (`app/about/page.tsx`).
+- Direct WhatsApp contact: a floating WhatsApp button (bottom-right on every page, `components/WhatsAppButton.tsx`) links to **+27 83670 1391** via `https://wa.me/27836701391` with a message preset.
+- CSS animations: scroll-reveal, scroll pulses, count-up stats, shimmer text, floating glows.
 
-### Installation
+## Tech
+
+- Next.js 16.4.6 (App Router, Turbopack), React 19.3.1, TypeScript 5.9.3, Tailwind CSS v4.3.5 (`@theme` tokens, custom `@utility` animations).
+- Fonts: Inter via `next/font/google`.
+- Database: PostgreSQL via `pg` (node-postgres) — connection string in `DATABASE_URL` (also reads `POSTGRES_URL`).
+
+## Setup
+
 ```bash
+cd raznet-corporate
 npm install
 ```
 
-### Run Locally
-```bash
-npm run dev
-```
-Open [http://localhost:3000](http://localhost:3000) to view the site.
+## Development
 
-### Build & Production
 ```bash
-npm run build
-npm start
+npm run dev           # http://localhost:3000
+npm run typecheck
 ```
 
-## 📜 License
-© 2026 Raznet Solutions. All rights reserved.
+## Production build
+
+```bash
+npm run build         # production build
+npm start             # serve it (http://localhost:3000)
+```
+
+## Tests
+
+```bash
+npm run test:scoring  # unit tests for the assessment scoring logic
+```
+
+## Database — PostgreSQL
+
+Run the schema once against your database:
+
+```bash
+psql "$DATABASE_URL" -f db/schema.sql
+```
+
+Tables:
+
+- `enquiries` — lead capture from `/contact`: `company_name`, `contact_name`, `email`, `phone`, `service_interest`, `message`, `source`, `created_at`.
+- `assessments` — interactive business assessment results: `assessment_id`, `score`, `tier`, `responses` (jsonb), `email`, `created_at`.
+
+DB-layer test against your Postgres:
+
+```bash
+DATABASE_URL=postgres://... node scripts/test-db.mjs
+```
+
+> Note: a local PostgreSQL server is running in this environment, but it is not reachable from this session (connection refused on 5432, no socket, docker daemon not accessible here), so the API was verified without a live DB — see **Verification performed**.
+
+## Deployment to Vercel
+
+1. The source lives in the `main` branch of `https://github.com/Razworld00/rz-solutions-web`.
+
+2. That repo is connected to the Vercel project serving `https://rz-solutions-web.vercel.app/`, so a push to `main` triggers a production build and deployment automatically. Local builds must pass with `npm run build` before pushing.
+
+3. Set environment variables in the Vercel project:
+
+- `DATABASE_URL` — PostgreSQL connection string (standard `pg` connection strings work with Supabase/Neon/RDS etc.).
+
+4. Verify before going live:
+
+- Open each page: `/`, `/about`, `/services`, `/razcode`, `/hub`, `/industries`, `/assessments`, `/features`, `/contact`.
+- Submit the enquiry form on `/contact` — expect the success message and a new row in `enquiries` in your database.
+- Run the Business Automation Readiness assessment on `/assessments` and submit — expect a new row in `assessments`.
+- Once verified, confirm the production deployment at `https://rz-solutions-web.vercel.app/`.
+
+## Verification performed in this environment
+
+All run from the `raznet-corporate` directory:
+
+- `npm run build` — production build succeeds: "Compiled successfully" (Turbopack), "Finished TypeScript" (passes), all 13 routes generated.
+- `npm run typecheck` — `tsc --noEmit` passes (exit 0).
+- `npm run test:scoring` — scoring logic unit tests pass (Business Automation Readiness and AI Readiness scorecards).
+- `npm start -p 3100` + `curl` smoke tests (server now running at http://localhost:3100):
+  - All pages return HTTP 200: `/`, `/about`, `/services`, `/razcode`, `/hub`, `/industries`, `/assessments`, `/features`, `/contact`.
+  - SSR content markers: `/about` ("Our vision and mission"), `/services` ("Custom Software"), `/hub` ("One connected workspace", "Search hub modules", "17 modules"), `/assessments` ("Business Automation Readiness Scorecard"), `/contact` ("Send enquiry"), `/razcode` ("RazCode is in active development"), `/industries` ("Professional services firms"), `/features` ("Customer portal").
+  - `/images/hero-tech-bg.svg` serves the background artwork (HTTP 200, ~43 KB).
+  - `POST /api/enquiry` with `{}` → 400 `{"error":"Contact name is required. Email address is required. Message is required."}`.
+  - `POST /api/enquiry` with a valid payload (no `DATABASE_URL` set) → 500 `{"error":"We could not save your enquiry. Please try again later."}` — route, validation and error handling verified; the DB insert is covered by `scripts/test-db.mjs` (see Database).
+  - `POST /api/assessment` with unknown assessment id → 400; valid payload without `DATABASE_URL` → 500.
+  - `GET /api/enquiry` → 405.
+
+> Note: a local PostgreSQL server is running in this environment, but it is not reachable from this session (connection refused on 5432, no socket access, docker daemon not accessible here), so the API was verified without a live DB — see **Database** for how to test the inserts on your Postgres.
+
+## Notes
+
+- Form data: only validated fields reach the DB; inserts use parameterized queries (`$1..$n`).
+- Craft Anything MCP asset generation was attempted first (the product was open, the "projects" toolset was enabled, `project_assets_allow` was set and `craft.json` was crafted — but the provider reports no asset provider credentials in this environment: `Invalid credential`). The four theme-layout images are therefore abstract SVG artwork generated by `scripts/generate-images.mjs`, which needs no provider keys. The user can re-run the Craft Anything asset tools for provider-rendered images later.
+- Profile details that are placeholders in the source pack (registered address, telephone, VAT status, official website URL, business email) are shown as "to be verified" text rather than invented — see `/about` and `/contact`.
+- The Raznet Intelligence Hub remains a separate internal platform; this website has a showcase/overview (`/hub`) and is not integrated with it.

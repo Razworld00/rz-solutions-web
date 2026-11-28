@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #2ed4bf;
+  --color-brand-dark: #14b8a6;
+  --color-brand-2: #7ab3ff;
+  --color-brand-3: #e6b058;
+  --color-violet: #b28dff;
+  --color-whatsapp: #25d366;
+  --color-ink: #070d1a;
+  --color-bg: #070d1a;
+  --color-bg-2: #0d1730;
+  --color-surface: #111c3a;
+  --color-fg: #f4f6fb;
+  --color-muted: #98a5c1;
+  --color-line: #283463;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-fg);
+}
+
+::selection {
+  background: var(--color-brand);
+  color: var(--color-ink);
+}
+
+/* Scroll-reveal helper used with the Reveal component. */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero orb glows. */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(96px);
+  pointer-events: none;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(-0.4deg); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes float-slower {
+  0%, 100% { transform: translateY(0) rotate(0.4deg); }
+  50% { transform: translateY(-9px); }
+}
+@keyframes pulse-soft {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(46, 212, 191, 0.2); }
+  50% { box-shadow: 0 0 0 9px rgba(46, 212, 191, 0); }
+}
+@keyframes shimmer {
+  0% { background-position: 220% 0; }
+  100% { background-position: -220% 0; }
+}
+@keyframes float-cta {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@utility float-slow { animation: float-slow 9s ease-in-out infinite; }
+@utility float-slower { animation: float-slower 16s ease-in-out infinite; }
+@utility pulse-soft { animation: pulse-soft 5s ease-in-out infinite; }
+@utility shimmer { animation: shimmer 8s linear infinite; background-size: 200% 100%; background-position: 200% 0; }
+@utility btn-float { animation: float-cta 2.5s ease-in-out infinite; }
+
+@layer components {
+  .section-gap {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  @media (min-width: 640px) {
+    .section-gap { padding-left: 1.5rem; padding-right: 1.5rem; }
+  }
+}

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" width="1600" height="900">
+  <defs>
+    <linearGradient id="vGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a0a30"/>
+      <stop offset="0.6" stop-color="#1c1032"/>
+      <stop offset="1" stop-color="#0e0620"/>
+    </linearGradient>
+    <radialGradient id="vGlow" cx="0.7" cy="0.6" r="0.55">
+      <stop offset="0" stop-color="#b28dff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#b28dff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tealHub" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3ed4bf" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#3ed4bf" stop-opacity="0.2"/>
+    </radialGradient>
+    <filter id="ghost" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="ghost2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#vGrad)"/>
+  <circle cx="1220" cy="700" r="430" fill="url(#vGlow)"/>
+  <g fill="#b28dff" filter="url(#ghost)"><path d="M420 300 L520 360 L620 300 L720 360 L780 300"/><path d="M420 520 L520 460 L620 520"/></g>
+  <g fill="#3ed4bf" filter="url(#ghost2)"><path d="M800 380 L880 420 L940 380"/><path d="M800 520 L880 560 L940 520"/></g>
+  <circle cx="500" cy="450" r="30" fill="#f4f6fb" filter="url(#ghost2)"/>
+  <circle cx="880" cy="640" r="24" fill="#f4f6fb" filter="url(#ghost2)"/>
+  <circle cx="1020" cy="520" r="10" fill="#f4f6fb" filter="url(#ghost2)"/>
+  <circle cx="500" cy="450" r="16" fill="#b28dff" filter="url(#ghost2)"><animateTransform attributeName="transform" type="rotate" from="0 500 450" to="360 500 450" dur="9s" repeatCount="indefinite"/></circle>
+  <circle cx="880" cy="640" r="12" fill="#7ab3ff" filter="url(#ghost2)"/>
+</svg>
