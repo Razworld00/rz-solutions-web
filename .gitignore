@@ -6,3 +6,6 @@ node_modules/
 .DS_Store
 *.log
 *.tsbuildinfo
+
+# local dev symlink
+node_modules
