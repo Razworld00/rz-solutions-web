@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { sql } from '@/lib/db';
 import { SERVICE_DIVISIONS } from '@/lib/services';
+import { notifyInternal } from '@/lib/email';
 
 const SERVICE_INTERESTS = new Set([
   'Other',
@@ -51,6 +52,10 @@ export async function POST(request: Request) {
       RETURNING id
     `;
     const id = res[0]?.id ?? null;
+    await notifyInternal(
+      `New website enquiry${id ? ` #${id}` : ''} — ${contactName}`,
+      `Name: ${contactName}\nEmail: ${email}\nCompany: ${companyName || '(not provided)'}\nPhone: ${phone || '(not provided)'}\nInterest: ${interest}\n\n${message}`
+    );
     return NextResponse.json({ ok: true, id, message: 'Thank you — we will respond shortly.' });
   } catch (err) {
     console.error('[enquiry] insert failed:', err);

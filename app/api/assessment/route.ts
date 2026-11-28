@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { sql } from '@/lib/db';
+import { notifyInternal } from '@/lib/email';
 
 const ASSESSMENT_IDS = ['business-automation-readiness', 'ai-readiness'];
 
@@ -44,6 +45,10 @@ export async function POST(request: Request) {
       RETURNING id
     `;
     const id = res[0]?.id ?? null;
+    await notifyInternal(
+      `New assessment result${id ? ` #${id}` : ''} — ${assessmentId}`,
+      `Assessment: ${assessmentId}\nScore: ${score}\nTier: ${tier}\nEmail: ${email || '(not provided)'}`
+    );
     return NextResponse.json({ ok: true, id });
   } catch (err) {
     console.error('[assessment] insert failed:', err);
