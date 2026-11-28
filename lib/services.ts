@@ -21,8 +21,8 @@ export const SERVICE_DIVISIONS: ServiceDivision[] = [
     ],
     engagementModels: ['Fixed-scope project', 'Time-and-materials engagement'],
     priceRanges: [
-      { engagement: 'Discovery / requirements workshop', range: 'R3,500 – R12,000' },
-      { engagement: 'Custom application / workflow MVP', range: 'R45,000 – R180,000+' },
+      { engagement: 'Discovery / requirements workshop', range: 'Contact us for pricing' },
+      { engagement: 'Custom application / workflow MVP', range: 'Contact us for pricing' },
     ],
   },
   {
@@ -37,7 +37,7 @@ export const SERVICE_DIVISIONS: ServiceDivision[] = [
       'Pilot and proof-of-concept development',
     ],
     engagementModels: ['Discovery + proof of concept + implementation', 'Controlled pilot; commercial availability to be confirmed'],
-    priceRanges: [{ engagement: 'Automation / AI proof of concept', range: 'R20,000 – R100,000+' }],
+    priceRanges: [{ engagement: 'Automation / AI proof of concept', range: 'Contact us for pricing' }],
   },
   {
     id: 'systems-integration',
@@ -50,7 +50,7 @@ export const SERVICE_DIVISIONS: ServiceDivision[] = [
       'Operational dashboards',
     ],
     engagementModels: ['Integration project or managed service'],
-    priceRanges: [{ engagement: 'API / systems integration', range: 'R15,000 – R90,000+' }],
+    priceRanges: [{ engagement: 'API / systems integration', range: 'Contact us for pricing' }],
   },
   {
     id: 'digital-transformation',
@@ -63,7 +63,7 @@ export const SERVICE_DIVISIONS: ServiceDivision[] = [
       'Requirements and implementation oversight',
     ],
     engagementModels: ['Assessment, advisory or programme support'],
-    priceRanges: [{ engagement: 'Process / technology assessment', range: 'R8,000 – R35,000' }],
+    priceRanges: [{ engagement: 'Process / technology assessment', range: 'Contact us for pricing' }],
   },
   {
     id: 'managed-support',
@@ -76,7 +76,7 @@ export const SERVICE_DIVISIONS: ServiceDivision[] = [
       'Continuous improvement proposals',
     ],
     engagementModels: ['Monthly support retainer'],
-    priceRanges: [{ engagement: 'Managed support retainer', range: 'R3,000 – R18,000+ per month' }],
+    priceRanges: [{ engagement: 'Managed support retainer', range: 'Contact us for pricing' }],
   },
   {
     id: 'training',
@@ -89,6 +89,6 @@ export const SERVICE_DIVISIONS: ServiceDivision[] = [
       'Tailored training programmes',
     ],
     engagementModels: ['Per session, cohort or tailored programme'],
-    priceRanges: [{ engagement: 'Training session', range: 'R2,500 – R8,000' }],
+    priceRanges: [{ engagement: 'Training session', range: 'Contact us for pricing' }],
   },
 ];

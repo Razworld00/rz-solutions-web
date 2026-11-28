@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import BrandMark from '@/components/BrandMark';
-import { SITE_NAME, COMPANY_TAGLINE } from '@/lib/site';
+import { SITE_NAME, COMPANY_TAGLINE, WHATSAPP_URL } from '@/lib/site';
 
 const FOOTER_NAV = [
   { href: '/', label: 'Home' },
@@ -24,9 +24,6 @@ export default function Footer() {
             <span>{SITE_NAME}</span>
           </Link>
           <p className="text-sm text-muted leading-relaxed max-w-sm">{COMPANY_TAGLINE}</p>
-          <p className="text-xs text-muted leading-relaxed">
-            Contact us through the corporate website — verified business details are confirmed with the official registers before publication.
-          </p>
         </div>
         <div>
           <h3 className="text-xs font-bold uppercase tracking-wider text-muted mb-3">Quick links</h3>
@@ -49,7 +46,16 @@ export default function Footer() {
       </div>
       <div className="border-t border-line/50 section-gap flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
         <p>© {new Date().getFullYear()} {SITE_NAME}.</p>
-        <p>{FOOTER_NAV.length} pages — practical innovation for African organisations.</p>
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Chat with Raznet Solutions on WhatsApp"
+          title="Chat with us on WhatsApp"
+          className="inline-flex items-center justify-center rounded-full border border-line/60 bg-surface/60 p-2 transition hover:border-[#25D366] hover:bg-[#25D366]/10"
+        >
+          <img src="/images/whatsapp-icon.svg" alt="" width={20} height={20} className="h-5 w-5" />
+        </a>
       </div>
     </footer>
   );

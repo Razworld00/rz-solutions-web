@@ -12,6 +12,7 @@ export default function HubPage() {
     <main>
       {/* Hero */}
       <section className="section-gap relative overflow-hidden py-12 sm:py-16">
+        <div className="pointer-events-none absolute inset-0 opacity-20"><img src="https://images.unsplash.com/photo-1775519520461-6b6e068d9250?auto=format&fit=crop&w=1800&q=80" alt="" className="h-full w-full object-cover" fetchPriority="high" /><div className="absolute inset-0 bg-gradient-to-r from-[#070d1a] via-[#070d1a]/70 to-[#070d1a]/20" /></div>
         <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[80vw] aspect-square rounded-full bg-brand/6 blur-3xl pointer-events-none" />
         <div className="relative">
           <Reveal>

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { query } from '@/lib/db';
+import { sql } from '@/lib/db';
 import { SERVICE_DIVISIONS } from '@/lib/services';
 
 const SERVICE_INTERESTS = new Set([
@@ -24,7 +24,6 @@ export async function POST(request: Request) {
   }
 
   const data = (body ?? {}) as Record<string, unknown>;
-  const errors: string[] = [];
 
   const contactName = typeof data.contactName === 'string' ? data.contactName.trim() : '';
   const email = typeof data.email === 'string' ? data.email.trim() : '';
@@ -33,6 +32,7 @@ export async function POST(request: Request) {
   const serviceInterest = typeof data.serviceInterest === 'string' && data.serviceInterest.trim() ? data.serviceInterest.trim() : 'Other';
   const message = typeof data.message === 'string' ? data.message.trim() : '';
 
+  const errors: string[] = [];
   if (!contactName) errors.push('Contact name is required.');
   if (!email) errors.push('Email address is required.');
   else if (!isValidEmail(email)) errors.push('Please enter a valid email address.');
@@ -45,14 +45,13 @@ export async function POST(request: Request) {
   const interest = SERVICE_INTERESTS.has(serviceInterest) ? serviceInterest : 'Other';
 
   try {
-    const res = await query(
-      `INSERT INTO enquiries (company_name, contact_name, email, phone, service_interest, message, source)
-       VALUES ($1, $2, $3, $4, $5, $6, 'website')
-       RETURNING id`,
-      [companyName || null, contactName, email, phone || null, interest, message]
-    );
-    const id = res.rows[0]?.id;
-    return NextResponse.json({ ok: true, id: id ?? null, message: 'Thank you — we will respond shortly.' });
+    const res = await sql`
+      INSERT INTO enquiries (company_name, contact_name, email, phone, service_interest, message, source)
+      VALUES (${companyName || null}, ${contactName}, ${email}, ${phone || null}, ${interest}, ${message}, 'website')
+      RETURNING id
+    `;
+    const id = res[0]?.id ?? null;
+    return NextResponse.json({ ok: true, id, message: 'Thank you — we will respond shortly.' });
   } catch (err) {
     console.error('[enquiry] insert failed:', err);
     return NextResponse.json(

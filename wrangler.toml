@@ -1,0 +1,20 @@
+# Cloudflare Pages configuration for Raznet Solutions corporate website
+# Deploy this repo to Cloudflare Pages (Next.js App Router)
+
+name = "raznet-solutions-website"
+production_bucket = ".next"
+compatibility_date = "2026-11-28"
+compatibility_flags = ["nodejs_compat"]
+
+[environments.production]
+  # Custom domain (add in Cloudflare dashboard after first deploy)
+  # domain = "raznet.com"
+
+[environments.preview]
+  # Preview branch deploys
+
+[vars]
+  # Set these in the Cloudflare Pages dashboard (Settings > Environment variables)
+  # DATABASE_URL = "postgresql://USER:PASSWORD@HOST:5432/DB"  (Neon or Supabase)
+  # RESEND_API_KEY = "re_..."
+  # RESEND_FROM_EMAIL = "noreply@yourdomain.com"

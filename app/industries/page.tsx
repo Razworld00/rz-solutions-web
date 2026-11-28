@@ -74,8 +74,13 @@ export default function IndustriesPage() {
             <Reveal key={ind.id} delay={i * 0.05}>
               <Link
                 href="/services"
-                className="group flex flex-col gap-3 rounded-xl border border-line/50 bg-surface/60 p-6 hover:border-brand/40 transition-colors"
+                className="group flex flex-col gap-3 overflow-hidden rounded-xl border border-line/50 bg-surface/60 pb-6 hover:border-brand/40 transition-colors"
               >
+                <div className="relative h-36 overflow-hidden">
+                  <img src={ind.id === 'industrial' ? 'https://images.unsplash.com/photo-1752614671052-92e18f534db1?auto=format&fit=crop&w=1000&q=80' : ind.id === 'enterprises' || ind.id === 'institutions' ? 'https://images.unsplash.com/photo-1775519520461-6b6e068d9250?auto=format&fit=crop&w=1000&q=80' : ind.id === 'startups' ? 'https://images.unsplash.com/photo-1719400471588-575b23e27bd7?auto=format&fit=crop&w=1000&q=80' : 'https://images.unsplash.com/photo-1753715613434-9c7cb58876b9?auto=format&fit=crop&w=1000&q=80'} alt="" loading="lazy" className="h-full w-full object-cover opacity-75 transition duration-700 group-hover:scale-105 group-hover:opacity-100" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0b1323] via-transparent to-transparent" />
+                </div>
+                <div className="flex flex-col gap-3 px-6">
                 <span className="text-xs uppercase tracking-wider text-brand font-semibold">{ind.id}</span>
                 <h2 className="text-lg font-bold text-fg">{ind.title}</h2>
                 <p className="text-sm text-muted leading-relaxed">{ind.body}</p>
@@ -85,6 +90,7 @@ export default function IndustriesPage() {
                     <path d="M5 12h14M12 5l7 7-7 7" />
                   </svg>
                 </span>
+                </div>
               </Link>
             </Reveal>
           ))}

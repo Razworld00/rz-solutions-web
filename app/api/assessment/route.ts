@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { query } from '@/lib/db';
+import { sql } from '@/lib/db';
 
 const ASSESSMENT_IDS = ['business-automation-readiness', 'ai-readiness'];
 
@@ -38,14 +38,13 @@ export async function POST(request: Request) {
   }
 
   try {
-    const res = await query(
-      `INSERT INTO assessments (assessment_id, score, tier, responses, email)
-       VALUES ($1, $2, $3, $4, $5)
-       RETURNING id`,
-      [assessmentId, score, tier, JSON.stringify(responses), email]
-    );
-    const id = res.rows[0]?.id;
-    return NextResponse.json({ ok: true, id: id ?? null });
+    const res = await sql`
+      INSERT INTO assessments (assessment_id, score, tier, responses, email)
+      VALUES (${assessmentId}, ${score}, ${tier}, ${JSON.stringify(responses)}, ${email})
+      RETURNING id
+    `;
+    const id = res[0]?.id ?? null;
+    return NextResponse.json({ ok: true, id });
   } catch (err) {
     console.error('[assessment] insert failed:', err);
     return NextResponse.json(

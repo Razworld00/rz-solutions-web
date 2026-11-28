@@ -1,25 +1,29 @@
-import { Pool, type QueryResult } from 'pg';
+// Edge-compatible database client for Cloudflare Pages Functions.
+// Uses @neondatabase/serverless (HTTP/WebSocket protocol) instead of Node's `pg`,
+// which does not run on Cloudflare's edge runtime.
+import { neon, type NeonQueryFunction } from '@neondatabase/serverless';
 
-let pool: Pool | null = null;
+type SqlClient = NeonQueryFunction<false, false>;
 
-function getPool(): Pool {
+let client: SqlClient | null = null;
+
+function getClient(): SqlClient {
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) {
     throw new Error('DATABASE_URL is not configured');
   }
-  if (!pool) {
-    pool = new Pool({ connectionString, max: 5, idleTimeoutMillis: 10000 });
+  if (!client) {
+    client = neon(connectionString);
   }
-  return pool;
+  return client;
 }
 
-export async function query(sql: string, values?: unknown[]): Promise<QueryResult> {
-  return getPool().query(sql, values);
+// Tagged-template SQL helper. Use like:
+//   await sql`INSERT INTO enquiries (...) VALUES (${a}, ${b}) RETURNING id`
+export function sql(strings: TemplateStringsArray, ...values: unknown[]) {
+  return getClient()(strings, ...values);
 }
 
 export async function closePool(): Promise<void> {
-  if (pool) {
-    await pool.end();
-    pool = null;
-  }
+  client = null;
 }

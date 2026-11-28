@@ -1,17 +1,10 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import Reveal from '@/components/Reveal';
 import {
   COMPANY_NAME,
   COMPANY_TAGLINE,
   COMPANY_REGISTRATION_NUMBER,
-  COMPANY_CIPC_STATUS,
-  COMPANY_TYPE,
-  COMPANY_REGISTRATION_DATE,
-  COMPANY_FIN_YEAR_END,
   COMPANY_DIRECTOR,
-  COMPANY_VAT_STATUS,
-  COMPANY_ADDRESS_NOTE,
   VISION,
   MISSION,
   CUSTOMER_COMMITMENT,
@@ -106,57 +99,25 @@ export default function AboutPage() {
       <section className="section-gap py-16">
         <Reveal>
           <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-fg mb-6">Who we are</h2>
-          <div className="grid md:grid-cols-3 gap-8 text-sm">
-            <p className="md:col-span-2 text-muted leading-relaxed">
+          <div className="grid items-start gap-8 text-sm md:grid-cols-[minmax(0,1fr)_180px_260px]">
+            <p className="text-muted leading-relaxed">
               {COMPANY_NAME} is a South African technology company focused on practical software engineering,
               artificial intelligence, intelligent automation, systems integration and digital transformation. We work
               with organisations to understand operational challenges and design technology solutions around
               measurable business needs.
             </p>
+            <div className="flex flex-col items-center gap-3 rounded-2xl border border-line/60 bg-surface/70 p-4 text-center shadow-xl">
+              <div className="h-28 w-28 overflow-hidden rounded-full border-2 border-cyan-300/40 bg-slate-900 shadow-[0_0_35px_rgba(46,212,191,.15)]">
+                <img src="/images/bathandwa.jpeg" alt="Bathandwa S., Director of Raznet Solutions" className="h-full w-full object-cover object-[center_24%]" loading="lazy" />
+              </div>
+              <div><p className="text-sm font-semibold text-fg">Bathandwa S.</p><p className="mt-1 text-[10px] uppercase tracking-[.15em] text-cyan-200">Director</p></div>
+            </div>
             <dl className="grid gap-4 text-sm">
               <ProfileField label="Legal name" value={COMPANY_NAME} />
               <ProfileField label="Registration number" value={COMPANY_REGISTRATION_NUMBER} />
-              <ProfileField label="Status" value={COMPANY_CIPC_STATUS} />
-              <ProfileField label="Registration date" value={COMPANY_REGISTRATION_DATE} />
-              <ProfileField label="Financial year-end" value={COMPANY_FIN_YEAR_END} />
               <ProfileField label="Director" value={COMPANY_DIRECTOR} />
-              <ProfileField
-                label="Address"
-                value="To be verified from the official business register — do not use without verification."
-              />
-              <ProfileField label="VAT status" value={COMPANY_VAT_STATUS} />
+              <ProfileField label="Address" value="21 Kenwick Close East London, Eastern Cape, 5201." />
             </dl>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* The company behind it — Bathandwa Samfumfana, Director */}
-      <section className="section-gap py-16">
-        <Reveal>
-          <div className="flex flex-col gap-8 md:flex-row md:items-center">
-            <Image
-              src="/images/bathandwa.jpeg"
-              alt="Bathandwa Samfumfana — Director of Raznet Solutions (Pty) Ltd, corporate portrait"
-              width={320}
-              height={320}
-              className="rounded-xl shadow-xl"
-              priority
-            />
-            <div className="flex-1">
-              <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-fg mb-3">The company behind it</h2>
-              <h3 className="text-lg font-bold text-brand mb-3">Bathandwa Samfumfana — Director</h3>
-              <p className="text-muted leading-relaxed">
-                Bathandwa Samfumfana is the Director of Raznet Solutions (Pty) Ltd (CIPC registration number
-                2023/674944/07), registered in April 2023. He leads the company in practical software engineering,
-                artificial intelligence, intelligent automation and digital transformation — working to help
-                organisations design useful digital solutions around measurable business outcomes.
-              </p>
-              <p className="text-muted mt-3 leading-relaxed">
-                With practical innovation and business transformation as the company&apos;s core principles, he leads
-                the customer commitment of: understand the business problem, agree measurable outcomes, deliver
-                responsibly, and support the solution beyond implementation.
-              </p>
-            </div>
           </div>
         </Reveal>
       </section>
@@ -272,14 +233,6 @@ export default function AboutPage() {
         </Reveal>
       </section>
 
-      {/* Honest placeholders note */}
-      <section className="section-gap pb-16">
-        <Reveal>
-          <p className="text-xs text-muted leading-relaxed">
-            {COMPANY_ADDRESS_NOTE}
-          </p>
-        </Reveal>
-      </section>
     </main>
   );
 }

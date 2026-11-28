@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import Reveal from '@/components/Reveal';
 import CountUp from '@/components/CountUp';
-import AITechIcons from '@/components/AITechIcons';
 import { SERVICE_DIVISIONS } from '@/lib/services';
 
 export default function HomePage() {
@@ -15,7 +14,8 @@ export default function HomePage() {
           <div className="absolute right-0 top-1/3 w-[46vw] aspect-square rounded-full bg-violet opacity-9 blur-3xl float-slower" />
           <div className="absolute inset-x-0 bottom-0 h-[40vw] bg-linear-to-t from-ink via-transparent to-transparent" />
         </div>
-        <div className="section-gap relative space-y-8 lg:py-16">
+        <div className="section-gap relative grid items-center gap-10 py-14 lg:grid-cols-[1.02fr_.98fr] lg:py-20">
+          <div className="relative z-10 space-y-8">
           <Reveal>
             <p className="text-brand font-semibold uppercase tracking-[0.25em] text-xs">Raznet Solutions</p>
           </Reveal>
@@ -49,6 +49,26 @@ export default function HomePage() {
               </Link>
             </div>
           </Reveal>
+          </div>
+          <Reveal delay={0.18}>
+            <div className="relative mx-auto w-full max-w-[590px]">
+              <div className="absolute -inset-5 rounded-[2rem] bg-brand/10 blur-3xl" />
+              <div className="relative overflow-hidden rounded-[1.7rem] border border-white/10 bg-[#080e1c] shadow-[0_30px_100px_rgba(0,0,0,.55)]">
+                <img src="https://images.unsplash.com/photo-1789845043994-0741ead89a50?auto=format&fit=crop&w=1500&q=85" alt="Abstract blue geometric artificial intelligence neural network" className="h-[300px] w-full object-cover opacity-80 sm:h-[390px]" fetchPriority="high" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#050914] via-[#07101d]/20 to-transparent" />
+                <div className="absolute inset-x-4 bottom-4 rounded-xl border border-white/15 bg-[#07101c]/85 p-4 shadow-2xl backdrop-blur-xl sm:inset-x-6 sm:bottom-6">
+                  <div className="mb-3 flex items-center justify-between">
+                    <span className="text-[10px] font-semibold uppercase tracking-[.22em] text-cyan-200">Raznet intelligence layer</span>
+                    <span className="flex items-center gap-1.5 text-[10px] text-emerald-300"><i className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> SYSTEMS CONNECTED</span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    {[['01','ENGINEER'],['02','INTEGRATE'],['03','AUTOMATE']].map(([n,label]) => <div key={n} className="rounded-lg border border-white/10 bg-white/[.045] p-3"><div className="text-lg font-semibold text-cyan-200">{n}</div><div className="mt-1 text-[9px] font-semibold tracking-[.13em] text-slate-300">{label}</div></div>)}
+                  </div>
+                  <div className="mt-3 flex items-center justify-between text-[10px] text-slate-400"><span>AI · SOFTWARE · ENTERPRISE SYSTEMS</span><span>RAZNET / 2026</span></div>
+                </div>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -76,21 +96,6 @@ export default function HomePage() {
         </Reveal>
       </section>
 
-      {/* AI & modern technologies */}
-      <section className="section-gap py-16">
-        <Reveal>
-          <div className="flex flex-col gap-3 mb-8">
-            <p className="text-xs uppercase tracking-[0.25em] text-brand">AI &amp; modern tooling</p>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-fg">Built on AI &amp; modern technologies</h2>
-            <p className="text-muted text-sm max-w-xl">
-              From AI-assisted software engineering (RazCode) through to agent-driven automation and data workflows —
-              the technologies that power our work.
-            </p>
-          </div>
-        </Reveal>
-        <AITechIcons />
-      </section>
-
       {/* Service divisions preview */}
       <section className="section-gap py-16">
         <Reveal>
@@ -103,10 +108,16 @@ export default function HomePage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {SERVICE_DIVISIONS.map((d, i) => (
             <Reveal key={d.id} delay={i * 0.06}>
-              <Link href="/services" className="group flex flex-col gap-4 rounded-xl border border-line/50 bg-surface/60 p-6 hover:border-brand/40 transition-colors">
+              <Link href="/services" className="group flex flex-col gap-4 overflow-hidden rounded-xl border border-line/50 bg-surface/60 pb-6 hover:border-brand/40 transition-colors">
+                <div className="relative h-32 overflow-hidden">
+                  <img src={["https://images.unsplash.com/photo-1753715613434-9c7cb58876b9?auto=format&fit=crop&w=900&q=80","https://images.unsplash.com/photo-1789845043994-0741ead89a50?auto=format&fit=crop&w=900&q=80","https://images.unsplash.com/photo-1775519520461-6b6e068d9250?auto=format&fit=crop&w=900&q=80","https://images.unsplash.com/photo-1752614671052-92e18f534db1?auto=format&fit=crop&w=900&q=80","https://images.unsplash.com/photo-1719400471588-575b23e27bd7?auto=format&fit=crop&w=900&q=80","https://images.unsplash.com/photo-1775519520461-6b6e068d9250?auto=format&fit=crop&w=900&q=80"][i]} alt="" loading="lazy" className="h-full w-full object-cover opacity-75 transition duration-700 group-hover:scale-105 group-hover:opacity-100" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0b1323] via-transparent to-transparent" />
+                </div>
+                <div className="flex flex-col gap-3 px-6">
                 <span className="text-2xl font-bold text-brand">0{i + 1}</span>
                 <span className="text-lg font-bold text-fg">{d.name}</span>
                 <span className="text-sm text-muted leading-relaxed">{d.summary}</span>
+                </div>
               </Link>
             </Reveal>
           ))}

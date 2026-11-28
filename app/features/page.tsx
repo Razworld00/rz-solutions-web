@@ -92,6 +92,7 @@ export default function FeaturesPage() {
     <main>
       {/* Hero */}
       <section className="section-gap relative overflow-hidden py-12 sm:py-16">
+        <div className="pointer-events-none absolute inset-0 opacity-20"><img src="https://images.unsplash.com/photo-1775519520461-6b6e068d9250?auto=format&fit=crop&w=1600&q=80" alt="" className="h-full w-full object-cover" loading="lazy" /><div className="absolute inset-0 bg-gradient-to-r from-[#070d1a] via-[#070d1a]/75 to-[#070d1a]/35" /></div>
         <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[80vw] aspect-square rounded-full bg-brand/6 blur-3xl pointer-events-none" />
         <div className="relative">
           <Reveal>
