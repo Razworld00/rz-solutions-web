@@ -2,7 +2,9 @@
 
 Source for the corporate website of **Raznet Solutions (Pty) Ltd**. Built with Next.js 16 App Router, Tailwind CSS v4, and PostgreSQL-backed enquiry and business-assessment storage. Published from `https://github.com/Razworld00/rz-solutions-web` to `https://raznet-solutions.vercel.app/` — see **Deployment** below.
 
-**Deployment record (28 November 2026):** the full change log, commit list, verification results and known limitations for this site and the Intelligence Hub are kept in `/home/raz/Documents/Raznet_Deployment_Records/` (see `README.md`, `2026-11-28-Change-Log.md`, `Website-Deployment.md`, `Hub-Deployment.md` and `Operations-and-Limitations.md`). All production URLs changed on 28 November use `raznet-solutions.vercel.app` for this website.
+**Deployment record (28 November 2026):** the full change log, commit list, verification results and known limitations for this site and the Intelligence Hub are kept in `/home/raz/Documents/Raznet_Deployment_Records/` (see `README.md`, `2026-11-28-Change-Log.md`, `Website-Deployment.md`, `Hub-Deployment.md`, `Operations-and-Limitations.md` and `SECURITY-POLICY.md`). All production URLs changed on 28 November use `raznet-solutions.vercel.app` for this website.
+
+**Secrets:** never commit real passwords, tokens, `.env` values or connection strings. Use placeholders only and store real values in Vercel Environment Variables or a password manager; never paste secrets into chat or documentation.
 
 ## Pages
 
