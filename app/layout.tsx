@@ -12,6 +12,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://rz-solutions-web.vercel.app'),
   title: 'Raznet Solutions — Corporate Website',
   description:
     'Raznet Solutions (Pty) Ltd — Intelligent Technology. Practical Innovation. Business Transformation. Designing, building and supporting useful digital products for African organisations.',
