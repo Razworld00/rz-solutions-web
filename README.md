@@ -6,6 +6,8 @@ Source for the corporate website of **Raznet Solutions (Pty) Ltd**. Built with N
 
 **Secrets:** never commit real passwords, tokens, `.env` values or connection strings. Use placeholders only and store real values in Vercel Environment Variables or a password manager; never paste secrets into chat or documentation.
 
+**Production environment (29 November 2026):** `DATABASE_URL` (Neon) and `RESEND_API_KEY` are configured as Vercel Secret environment variables in the Production environment. Values are not stored in this repository.
+
 ## Pages
 
 | Page | Covers |
