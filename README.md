@@ -128,3 +128,5 @@ All run from the `raznet-corporate` directory:
 This version adds premium AI, software engineering, data-centre and industrial automation photography from the Unsplash CDN, plus a small director portrait already included in the source package. Image source links, photographer credits, licensing notes, and RazCode preview provenance are documented in [`VISUAL_ASSETS.md`](./VISUAL_ASSETS.md).
 
 The RazCode terminal panel is a styled preview based on text displayed on the public RazCode product website; it is not represented as an authentic application screenshot. The live product website is linked from the RazCode page.
+
+Production environment variables configured via Vercel CLI on 29 November 2026.
