@@ -1,9 +1,11 @@
 import { NextResponse } from 'next/server';
 import { sql } from '@/lib/db';
 
+export const dynamic = 'force-dynamic';
+
 // Safe diagnostic: reports only the presence of configuration and DB reachability.
 // Never returns connection strings, keys or query values.
-export async function GET() {
+export async function GET(_request: Request) {
   const hasDatabaseUrl = Boolean(process.env.DATABASE_URL);
   const hasResendKey = Boolean(process.env.RESEND_API_KEY);
   let database = 'not tested';
