@@ -130,3 +130,5 @@ This version adds premium AI, software engineering, data-centre and industrial a
 The RazCode terminal panel is a styled preview based on text displayed on the public RazCode product website; it is not represented as an authentic application screenshot. The live product website is linked from the RazCode page.
 
 Production environment variables configured via Vercel CLI on 29 November 2026.
+
+Rotated Resend Production secret on 29 November 2026.
