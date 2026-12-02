@@ -2,6 +2,9 @@ export const SITE_NAME = 'Raznet Solutions';
 export const COMPANY_NAME = 'Raznet Solutions (Pty) Ltd';
 export const COMPANY_TAGLINE = 'Intelligent Technology. Practical Innovation. Business Transformation.';
 export const WHATSAPP_URL = 'https://wa.me/27836701391?text=Hello%20Raznet%20Solutions%2C%20I%27d%20like%20to%20enquire%20about%20your%20services.';
+// Public profile URLs — the LinkedIn company ID is the public page, not the /admin/dashboard/ view.
+export const INSTAGRAM_URL = 'https://www.instagram.com/raznet_solutions/';
+export const LINKEDIN_URL = 'https://www.linkedin.com/company/145535474/';
 export const COMPANY_REGISTRATION_NUMBER = '2023/674944/07';
 export const COMPANY_DIRECTOR = 'Bathandwa S.';
 export const COMPANY_TYPE = 'Private company';
