@@ -22,6 +22,19 @@ Source for the corporate website of **Raznet Solutions (Pty) Ltd**. Built with N
 | `/features` | Customer-facing features: customer portal, document centre, support, renewals, BI/reporting, automation, governance & delivery, enquiry + assessment storage. |
 | `/contact` | Lead capture: enquiry form (name, organisation, email, phone, service interest, message) — stored in PostgreSQL via `/api/enquiry`. |
 
+## Social profiles
+
+The shared footer links to Raznet's official channels on every page. Profile URLs are defined in `lib/site.ts` and the icons are rendered by `components/Footer.tsx`.
+
+| Platform | URL |
+| --- | --- |
+| Instagram | https://www.instagram.com/raznet_solutions/ |
+| LinkedIn | https://www.linkedin.com/company/145535474/ (public company page) |
+| X | https://x.com/RaznetSolutions |
+| WhatsApp | https://wa.me/27836701391 (enquiries) |
+
+WhatsApp, Instagram and LinkedIn retain their existing brand colours; X uses a near-white glyph for contrast on the dark footer.
+
 ## Theme visuals
 
 - Abstract AI/tech background artwork in `public/images/`: `hero-tech-bg.svg` (home), `about-ai-vision.svg` (about), `razcode-concept.svg` (RazCode), `services-collage.svg` (services). Regenerate with `node scripts/generate-images.mjs`.
@@ -99,6 +112,8 @@ DATABASE_URL=postgres://... node scripts/test-db.mjs
 - Once verified, confirm the production deployment at `https://raznet-solutions.vercel.app/`.
 
 ## Verification performed in this environment
+
+**Latest production change (2 December 2026):** added the official X profile link to the shared footer. See the dated deployment record for commit and verification details.
 
 All run from the `raznet-corporate` directory:
 

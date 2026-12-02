@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import BrandMark from '@/components/BrandMark';
-import { SITE_NAME, COMPANY_TAGLINE, WHATSAPP_URL, INSTAGRAM_URL, LINKEDIN_URL } from '@/lib/site';
+import { SITE_NAME, COMPANY_TAGLINE, WHATSAPP_URL, INSTAGRAM_URL, LINKEDIN_URL, X_URL } from '@/lib/site';
 
 const FOOTER_NAV = [
   { href: '/', label: 'Home' },
@@ -40,6 +40,14 @@ function LinkedInIcon({ className }: SocialIconProps) {
   );
 }
 
+function XIcon({ className }: SocialIconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" className={className}>
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
+
 const SOCIAL_LINKS = [
   {
     href: WHATSAPP_URL,
@@ -62,6 +70,14 @@ const SOCIAL_LINKS = [
     // Lighter than LinkedIn's #0A66C2 so it stays legible on the dark footer.
     colour: 'text-[#3B9EF0]',
     hover: 'hover:border-[#3B9EF0]/60 hover:bg-[#3B9EF0]/10',
+  },
+  {
+    href: X_URL,
+    label: 'Follow Raznet Solutions on X',
+    Icon: XIcon,
+    // X's near-white mark stays legible against the dark footer.
+    colour: 'text-[#E7E9EA]',
+    hover: 'hover:border-white/40 hover:bg-white/10',
   },
 ];
 

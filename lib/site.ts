@@ -5,6 +5,7 @@ export const WHATSAPP_URL = 'https://wa.me/27836701391?text=Hello%20Raznet%20Sol
 // Public profile URLs — the LinkedIn company ID is the public page, not the /admin/dashboard/ view.
 export const INSTAGRAM_URL = 'https://www.instagram.com/raznet_solutions/';
 export const LINKEDIN_URL = 'https://www.linkedin.com/company/145535474/';
+export const X_URL = 'https://x.com/RaznetSolutions';
 export const COMPANY_REGISTRATION_NUMBER = '2023/674944/07';
 export const COMPANY_DIRECTOR = 'Bathandwa S.';
 export const COMPANY_TYPE = 'Private company';
