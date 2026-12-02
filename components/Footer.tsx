@@ -41,9 +41,28 @@ function LinkedInIcon({ className }: SocialIconProps) {
 }
 
 const SOCIAL_LINKS = [
-  { href: WHATSAPP_URL, label: 'Chat with Raznet Solutions on WhatsApp', Icon: WhatsAppIcon },
-  { href: INSTAGRAM_URL, label: 'Follow Raznet Solutions on Instagram', Icon: InstagramIcon },
-  { href: LINKEDIN_URL, label: 'Follow Raznet Solutions on LinkedIn', Icon: LinkedInIcon },
+  {
+    href: WHATSAPP_URL,
+    label: 'Chat with Raznet Solutions on WhatsApp',
+    Icon: WhatsAppIcon,
+    colour: 'text-[#25D366]',
+    hover: 'hover:border-[#25D366]/60 hover:bg-[#25D366]/10',
+  },
+  {
+    href: INSTAGRAM_URL,
+    label: 'Follow Raznet Solutions on Instagram',
+    Icon: InstagramIcon,
+    colour: 'text-[#E1306C]',
+    hover: 'hover:border-[#E1306C]/60 hover:bg-[#E1306C]/10',
+  },
+  {
+    href: LINKEDIN_URL,
+    label: 'Follow Raznet Solutions on LinkedIn',
+    Icon: LinkedInIcon,
+    // Lighter than LinkedIn's #0A66C2 so it stays legible on the dark footer.
+    colour: 'text-[#3B9EF0]',
+    hover: 'hover:border-[#3B9EF0]/60 hover:bg-[#3B9EF0]/10',
+  },
 ];
 
 export default function Footer() {
@@ -81,7 +100,7 @@ export default function Footer() {
         <div className="flex items-center gap-3">
           <span className="hidden text-[11px] font-semibold uppercase tracking-wider text-muted/80 sm:inline">Follow us</span>
           <ul className="flex items-center gap-2">
-            {SOCIAL_LINKS.map(({ href, label, Icon }) => (
+            {SOCIAL_LINKS.map(({ href, label, Icon, colour, hover }) => (
               <li key={href}>
                 <a
                   href={href}
@@ -89,9 +108,9 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   aria-label={label}
                   title={label}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line/60 bg-surface/60 text-muted transition-colors hover:border-brand/60 hover:bg-brand/10 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                  className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-line/60 bg-surface/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg ${hover}`}
                 >
-                  <Icon className="h-[18px] w-[18px]" />
+                  <Icon className={`h-[18px] w-[18px] ${colour}`} />
                 </a>
               </li>
             ))}
